@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Accessible Interactive Photo Gallery</title>
+
+  <!-- CSS PART -->
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 20px;
+    }
+
+    h1 {
+      color: #333;
+    }
+
+    #bigImage {
+      width: 80%;
+      height: 300px;
+      margin: 20px auto;
+      background-color: #ddd;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2em;
+      font-weight: bold;
+    }
+
+    #gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    figure {
+      width: 150px;
+      margin: 0;
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+
+    figure:focus {
+      outline: 3px solid blue;
+    }
+
+    img {
+      width: 100%;
+      height: auto;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+
+<body onload="setupGallery()">
+
+  <!-- HTML PART -->
+  <h1>My Simple Interactive Photo Gallery</h1>
+
+  <div id="bigImage">Hover or Focus on a Photo</div>
+
+  <div id="gallery">
+    <figure><img src="Beautiful sunny beach.jpg" alt="Beautiful sunny beach" width="300px"></figure>
+    <figure><img src="Snowy mountain landscape.jpg" alt="Snowy mountain landscape"></figure>
+    <figure><img src="City skyline at night.jpg" alt="City skyline at night"></figure>
+    <figure><img src="Green forest trail.jpg" alt="Green forest trail"></figure>
+    <figure><img src="Desert sand dunes.jpg" alt="Desert sand dunes"></figure>
+    <figure><img src="Waterfall in the jungle.jpg" alt="Waterfall in the jungle"></figure>
+  </div>
+
+  <!-- JAVASCRIPT PART -->
+  <script>
+    function setupGallery() {
+      console.log("Page loaded!");
+
+      const figures = document.querySelectorAll("figure");
+      const bigImage = document.getElementById("bigImage");
+
+      // Add tabindex to each figure (for keyboard navigation)
+      for (let i = 0; i < figures.length; i++) {
+        figures[i].setAttribute("tabindex", i + 1);
+      }
+
+      // Add events for mouse and keyboard
+      figures.forEach((fig) => {
+        const img = fig.querySelector("img");
+        const altText = img.alt;
+        const src = img.src;
+
+        // When mouse goes over image
+        fig.addEventListener("mouseover", () => {
+          console.log("Mouse over:", altText);
+          bigImage.style.backgroundImage = `url('${src}')`;
+          bigImage.textContent = altText;
+        });
+
+        // When mouse leaves image
+        fig.addEventListener("mouseleave", () => {
+          console.log("Mouse left:", altText);
+          bigImage.style.backgroundImage = "";
+          bigImage.textContent = "Hover or Focus on a Photo";
+        });
+
+        // When image is focused (keyboard)
+        fig.addEventListener("focus", () => {
+          console.log("Focused:", altText);
+          bigImage.style.backgroundImage = `url('${src}')`;
+          bigImage.textContent = altText;
+        });
+
+        // When focus is lost (blur)
+        fig.addEventListener("blur", () => {
+          console.log("Blurred:", altText);
+          bigImage.style.backgroundImage = "";
+          bigImage.textContent = "Hover or Focus on a Photo";
+        });
+      });
+    }
+  </script>
+</body>
+</html>
